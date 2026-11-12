@@ -1,0 +1,272 @@
+{
+ "descripcion": "Levantarse como persona, aprendido por el equipo de agentes del cuerpo (piernas, tronco, brazos)",
+ "pasos": [
+  {
+   "etapa": "cuatro apoyos",
+   "angulos": {
+    "abdomen_y": 6.34,
+    "cadera_y_der": -40.83,
+    "cadera_y_izq": -40.83,
+    "rodilla_der": 30.35,
+    "rodilla_izq": 30.35,
+    "tobillo_der": -3.78,
+    "tobillo_izq": -3.78,
+    "hombro_y": -50.92,
+    "hombro_y_izq": -50.92,
+    "codo": -139.32,
+    "codo_izq": -139.32
+   },
+   "duracion": 56
+  },
+  {
+   "etapa": "cuatro apoyos",
+   "angulos": {
+    "abdomen_y": 11.82,
+    "cadera_y_der": -104.29,
+    "cadera_y_izq": -104.29,
+    "rodilla_der": 0.0,
+    "rodilla_izq": 0.0,
+    "tobillo_der": 38.88,
+    "tobillo_izq": 38.88,
+    "hombro_y": -73.81,
+    "hombro_y_izq": -73.81,
+    "codo": -94.73,
+    "codo_izq": -94.73
+   },
+   "duracion": 45
+  },
+  {
+   "etapa": "cuatro apoyos",
+   "angulos": {
+    "cadera_y_der": -90.0,
+    "cadera_y_izq": -90.0,
+    "rodilla_der": 90.0,
+    "rodilla_izq": 90.0,
+    "tobillo_der": 80.0,
+    "tobillo_izq": 80.0,
+    "hombro_y": -90.0,
+    "hombro_y_izq": -90.0
+   },
+   "duracion": 90
+  },
+  {
+   "etapa": "cuatro apoyos",
+   "angulos": {
+    "cadera_y_der": -90.0,
+    "cadera_y_izq": -90.0,
+    "rodilla_der": 90.0,
+    "rodilla_izq": 90.0,
+    "tobillo_der": 80.0,
+    "tobillo_izq": 80.0,
+    "hombro_y": -90.0,
+    "hombro_y_izq": -90.0
+   },
+   "duracion": 50
+  },
+  {
+   "etapa": "posición de salida",
+   "angulos": {
+    "cadera_y_der": -36.39,
+    "cadera_x_der": 16.98,
+    "rodilla_der": 28.61,
+    "tobillo_der": 6.41,
+    "cadera_y_izq": -68.59,
+    "cadera_x_izq": -20.97,
+    "rodilla_izq": 83.7,
+    "tobillo_izq": 27.87,
+    "abdomen_y": 49.98,
+    "abdomen_z": 0.95,
+    "hombro_y": -56.12,
+    "codo": -80.85,
+    "hombro_y_izq": -86.4,
+    "codo_izq": -47.73
+   },
+   "duracion": 73
+  },
+  {
+   "etapa": "posición de salida",
+   "angulos": {
+    "cadera_y_der": 3.57,
+    "cadera_x_der": 9.54,
+    "rodilla_der": 134.25,
+    "tobillo_der": -13.03,
+    "cadera_y_izq": -40.27,
+    "cadera_x_izq": 5.85,
+    "rodilla_izq": 44.54,
+    "tobillo_izq": -19.81,
+    "abdomen_y": 39.51,
+    "abdomen_z": -1.3,
+    "hombro_y": -55.62,
+    "codo": -54.11,
+    "hombro_y_izq": -84.21,
+    "codo_izq": -40.3
+   },
+   "duracion": 60
+  },
+  {
+   "etapa": "posición de salida",
+   "angulos": {
+    "cadera_y_der": -140.0,
+    "rodilla_der": 110.0,
+    "tobillo_der": -20.0,
+    "cadera_y_izq": -40.0,
+    "rodilla_izq": 90.0,
+    "tobillo_izq": 80.0,
+    "hombro_y": -90.0,
+    "hombro_y_izq": -90.0,
+    "abdomen_y": 20.0
+   },
+   "duracion": 50
+  },
+  {
+   "etapa": "posición de salida",
+   "angulos": {
+    "cadera_y_der": -140.0,
+    "rodilla_der": 110.0,
+    "tobillo_der": -20.0,
+    "cadera_y_izq": -40.0,
+    "rodilla_izq": 90.0,
+    "tobillo_izq": 80.0,
+    "hombro_y": -90.0,
+    "hombro_y_izq": -90.0,
+    "abdomen_y": 20.0
+   },
+   "duracion": 50
+  },
+  {
+   "etapa": "cuclillas (pies juntos)",
+   "angulos": {
+    "cadera_y_der": -102.08,
+    "cadera_x_der": 12.7,
+    "rodilla_der": 122.8,
+    "tobillo_der": -33.71,
+    "cadera_y_izq": -71.32,
+    "cadera_x_izq": -14.47,
+    "rodilla_izq": 135.39,
+    "tobillo_izq": -6.63,
+    "abdomen_y": 9.01,
+    "abdomen_z": -8.32,
+    "hombro_y": -122.69,
+    "codo": -43.48,
+    "hombro_y_izq": -67.63,
+    "codo_izq": 0.0
+   },
+   "duracion": 72
+  },
+  {
+   "etapa": "cuclillas (pies juntos)",
+   "angulos": {
+    "cadera_y_der": -125.0,
+    "cadera_y_izq": -125.0,
+    "rodilla_der": 120.0,
+    "rodilla_izq": 120.0,
+    "tobillo_der": 0.0,
+    "tobillo_izq": 0.0,
+    "hombro_y": -90.0,
+    "hombro_y_izq": -90.0,
+    "abdomen_y": 20.0
+   },
+   "duracion": 50
+  },
+  {
+   "etapa": "cuclillas (pies juntos)",
+   "angulos": {
+    "cadera_y_der": -125.0,
+    "cadera_y_izq": -125.0,
+    "rodilla_der": 120.0,
+    "rodilla_izq": 120.0,
+    "tobillo_der": 0.0,
+    "tobillo_izq": 0.0,
+    "hombro_y": -90.0,
+    "hombro_y_izq": -90.0,
+    "abdomen_y": 20.0
+   },
+   "duracion": 50
+  },
+  {
+   "etapa": "peso en los pies",
+   "angulos": {
+    "cadera_y_der": -95.09,
+    "cadera_x_der": 1.44,
+    "rodilla_der": 95.88,
+    "tobillo_der": -40.93,
+    "cadera_y_izq": -62.86,
+    "cadera_x_izq": 23.18,
+    "rodilla_izq": 131.86,
+    "tobillo_izq": -11.18,
+    "abdomen_y": 44.2,
+    "abdomen_z": 11.22,
+    "hombro_y": -120.69,
+    "codo": -22.91,
+    "hombro_y_izq": -64.13,
+    "codo_izq": -1.04
+   },
+   "duracion": 48
+  },
+  {
+   "etapa": "peso en los pies",
+   "angulos": {
+    "cadera_y_der": -107.4,
+    "cadera_x_der": 7.9,
+    "rodilla_der": 109.85,
+    "tobillo_der": -5.89,
+    "cadera_y_izq": -103.59,
+    "cadera_x_izq": -1.85,
+    "rodilla_izq": 131.04,
+    "tobillo_izq": -28.79,
+    "abdomen_y": 52.48,
+    "abdomen_z": 7.27,
+    "hombro_y": -76.57,
+    "codo": -44.31,
+    "hombro_y_izq": -69.83,
+    "codo_izq": -52.86
+   },
+   "duracion": 60
+  },
+  {
+   "etapa": "peso en los pies",
+   "angulos": {
+    "cadera_y_der": -107.4,
+    "cadera_x_der": 7.9,
+    "rodilla_der": 109.85,
+    "tobillo_der": -5.89,
+    "cadera_y_izq": -103.59,
+    "cadera_x_izq": -1.85,
+    "rodilla_izq": 131.04,
+    "tobillo_izq": -28.79,
+    "abdomen_y": 52.48,
+    "abdomen_z": 7.27,
+    "hombro_y": -76.57,
+    "codo": -44.31,
+    "hombro_y_izq": -69.83,
+    "codo_izq": -52.86
+   },
+   "duracion": 50
+  },
+  {
+   "etapa": "de pie",
+   "angulos": {
+    "cadera_y_der": -43.56,
+    "cadera_x_der": -11.27,
+    "rodilla_der": 67.96,
+    "tobillo_der": -8.38,
+    "cadera_y_izq": -58.99,
+    "cadera_x_izq": -3.17,
+    "rodilla_izq": 55.89,
+    "tobillo_izq": -33.17,
+    "abdomen_y": 32.82,
+    "abdomen_z": -7.58,
+    "hombro_y": 25.64,
+    "codo": -3.32,
+    "hombro_y_izq": -22.17,
+    "codo_izq": -21.21
+   },
+   "duracion": 45
+  },
+  {
+   "etapa": "de pie",
+   "angulos": {},
+   "duracion": 80
+  }
+ ]
+}

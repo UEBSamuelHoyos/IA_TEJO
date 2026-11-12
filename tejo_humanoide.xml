@@ -1,0 +1,147 @@
+<mujoco model="tejo_humanoide">
+  <compiler angle="degree" inertiafromgeom="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"/>
+
+  <visual>
+    <global offwidth="1280" offheight="720"/>
+    <headlight ambient="0.4 0.4 0.4" diffuse="0.6 0.6 0.6"/>
+  </visual>
+
+  <default>
+    <joint damping="2" armature="0.02" limited="true"/>
+    <!-- El cuerpo del humanoide no choca con nada: solo se ve y tiene masa -->
+    <geom contype="0" conaffinity="0" material="piel"/>
+    <motor ctrllimited="true" ctrlrange="-1 1"/>
+    <default class="solido">
+      <geom contype="1" conaffinity="1" friction="1 0.05 0.01"/>
+    </default>
+  </default>
+
+  <asset>
+    <texture name="cuadricula" type="2d" builtin="checker" rgb1="0.35 0.5 0.3" rgb2="0.3 0.45 0.25" width="512" height="512"/>
+    <material name="pasto" texture="cuadricula" texrepeat="30 10"/>
+    <texture name="cielo" type="skybox" builtin="gradient" rgb1="0.6 0.8 1" rgb2="1 1 1" width="512" height="512"/>
+    <material name="piel" rgba="0.85 0.65 0.5 1"/>
+    <material name="greda" rgba="0.55 0.38 0.25 1"/>
+    <material name="madera" rgba="0.45 0.3 0.15 1"/>
+    <material name="ropa" rgba="0.95 0.8 0.1 1"/>
+    <material name="jean" rgba="0.2 0.3 0.6 1"/>
+  </asset>
+
+  <worldbody>
+    <light pos="5 0 10" dir="0 0 -1" diffuse="0.8 0.8 0.8"/>
+    <geom name="piso" class="solido" type="plane" size="25 6 0.1" pos="9 0 0" material="pasto"/>
+
+    <!-- ===================== PLATAFORMA ===================== -->
+    <geom name="plataforma" type="cylinder" size="0.35 0.05" pos="0 0 0.05" rgba="0.3 0.3 0.35 1"/>
+
+    <!-- ===================== HUMANOIDE ANCLADO =====================
+         La pelvis NO tiene <freejoint/>, por eso queda fija en la plataforma.
+         Mira hacia +x (hacia la cancha). Su brazo derecho está en -y. -->
+    <body name="pelvis" pos="0 0 1.0">
+      <geom name="pelvis" type="capsule" fromto="0 -0.08 0 0 0.08 0" size="0.09" material="jean"/>
+      <!-- Piernas fijas (sin articulaciones) -->
+      <geom name="pierna_der" type="capsule" fromto="0 -0.1 -0.05 0 -0.1 -0.83" size="0.065" material="jean"/>
+      <geom name="pierna_izq" type="capsule" fromto="0 0.1 -0.05 0 0.1 -0.83" size="0.065" material="jean"/>
+      <geom name="pie_der" type="box" size="0.12 0.05 0.03" pos="0.05 -0.1 -0.87" rgba="0.2 0.15 0.1 1"/>
+      <geom name="pie_izq" type="box" size="0.12 0.05 0.03" pos="0.05 0.1 -0.87" rgba="0.2 0.15 0.1 1"/>
+
+      <body name="abdomen" pos="0 0 0.1">
+        <!-- Giro y flexión del tronco: de aquí sale buena parte de la potencia -->
+        <joint name="abdomen_z" type="hinge" axis="0 0 1" range="-60 60"/>
+        <joint name="abdomen_y" type="hinge" axis="0 1 0" range="-15 45"/>
+        <geom name="abdomen" type="capsule" fromto="0 -0.07 0.05 0 0.07 0.05" size="0.095" material="ropa"/>
+
+        <body name="torso" pos="0 0 0.2">
+          <geom name="torso" type="capsule" fromto="0 -0.09 0.1 0 0.09 0.1" size="0.11" material="ropa"/>
+          <geom name="cuello" type="capsule" fromto="0 0 0.2 0 0 0.27" size="0.04"/>
+          <geom name="cabeza" type="sphere" size="0.095" pos="0 0 0.36"/>
+          <geom name="sombrero" type="cylinder" size="0.17 0.008" pos="0 0 0.42" rgba="0.9 0.85 0.7 1"/>
+          <geom name="copa" type="cylinder" size="0.09 0.04" pos="0 0 0.46" rgba="0.9 0.85 0.7 1"/>
+
+          <!-- Brazo izquierdo: fijo, solo decorativo -->
+          <geom name="brazo_izq" type="capsule" fromto="0 0.21 0.18 0.05 0.25 -0.1" size="0.045" material="ropa"/>
+          <geom name="antebrazo_izq" type="capsule" fromto="0.05 0.25 -0.1 0.1 0.26 -0.33" size="0.04"/>
+
+          <!-- Brazo derecho: el que lanza (el tejo se lanza por debajo, como un péndulo) -->
+          <body name="hombro_der" pos="0 -0.21 0.2">
+            <joint name="hombro_y" type="hinge" axis="0 1 0" range="-170 70"/>  <!-- adelante (-) / atrás (+) -->
+            <joint name="hombro_x" type="hinge" axis="1 0 0" range="-20 60"/>   <!-- separar el brazo del cuerpo -->
+            <joint name="hombro_z" type="hinge" axis="0 0 1" range="-60 60"/>   <!-- rotación del brazo -->
+            <geom name="brazo_der" type="capsule" fromto="0 0 0 0 0 -0.28" size="0.045" material="ropa"/>
+
+            <body name="codo_der" pos="0 0 -0.3">
+              <joint name="codo" type="hinge" axis="0 1 0" range="-140 0"/>
+              <geom name="antebrazo_der" type="capsule" fromto="0 0 0 0 0 -0.24" size="0.04"/>
+
+              <body name="mano_der" pos="0 0 -0.27">
+                <joint name="muneca" type="hinge" axis="0 1 0" range="-70 70"/>
+                <geom name="mano_der" type="sphere" size="0.045"/>
+                <site name="palma" pos="0 0 -0.05" size="0.01" rgba="1 0 0 0.5"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- ===================== MESA (para la fase de agarre) ===================== -->
+    <body name="mesa" pos="0.15 -0.6 0">
+      <geom name="mesa_tapa" class="solido" type="box" size="0.18 0.14 0.02" pos="0 0 0.7" material="madera"/>
+      <geom name="mesa_pata" type="cylinder" size="0.03 0.34" pos="0 0 0.34" material="madera"/>
+    </body>
+
+    <!-- ===================== TEJO ===================== -->
+    <!-- Disco metálico de ~680 g. Empieza en la mano (ver <equality>). -->
+    <body name="tejo" pos="0 -0.21 0.88">
+      <freejoint name="tejo_libre"/>
+      <geom name="tejo" class="solido" type="cylinder" size="0.04 0.015" mass="0.68" rgba="0.6 0.6 0.65 1"/>
+    </body>
+
+    <!-- ===================== CANCHA (a 18,5 m) =====================
+         Tablero inclinado 45° mirando hacia el lanzador.
+         En el marco local del tablero, z es la normal de la greda. -->
+    <body name="tablero" pos="18.5 0 0.45" euler="0 -45 0">
+      <geom name="greda" class="solido" type="box" size="0.45 0.45 0.05" material="greda"/>
+      <geom name="marco_1" type="box" size="0.5 0.03 0.08" pos="0 0.48 0.02" material="madera"/>
+      <geom name="marco_2" type="box" size="0.5 0.03 0.08" pos="0 -0.48 0.02" material="madera"/>
+      <geom name="marco_3" type="box" size="0.03 0.45 0.08" pos="0.48 0 0.02" material="madera"/>
+      <geom name="marco_4" type="box" size="0.03 0.45 0.08" pos="-0.48 0 0.02" material="madera"/>
+
+      <!-- Bocín: aro metálico de ~16 cm de diámetro en el centro -->
+      <geom name="bocin_aro" type="cylinder" size="0.08 0.004" pos="0 0 0.052" rgba="0.25 0.25 0.25 1"/>
+      <geom name="bocin_hueco" type="cylinder" size="0.065 0.005" pos="0 0 0.053" rgba="0.05 0.05 0.05 1"/>
+      <site name="bocin_centro" pos="0 0 0.05" size="0.01" rgba="1 0 0 0"/>
+
+      <!-- Mechas (triángulos de pólvora) sobre el borde del bocín.
+           Ajusta cuántas y dónde según el reglamento que uses. -->
+      <geom name="mecha_1" type="box" size="0.025 0.02 0.006" pos="0.1 0 0.056" rgba="1 1 1 1"/>
+      <geom name="mecha_2" type="box" size="0.025 0.02 0.006" pos="-0.1 0 0.056" rgba="1 1 1 1"/>
+      <geom name="mecha_3" type="box" size="0.02 0.025 0.006" pos="0 0.1 0.056" rgba="1 1 1 1"/>
+      <geom name="mecha_4" type="box" size="0.02 0.025 0.006" pos="0 -0.1 0.056" rgba="1 1 1 1"/>
+    </body>
+    <!-- Base del tablero -->
+    <geom name="base_tablero" type="box" size="0.45 0.5 0.1" pos="18.75 0 0.1" material="madera"/>
+
+    <!-- Cámaras para los videos -->
+    <camera name="lateral" pos="0.8 -3.2 1.3" xyaxes="1 0 0 0 0.15 1"/>
+    <camera name="detras" pos="-3 -1 2.2" xyaxes="0 -1 0 0.35 0 1"/>
+    <camera name="cancha" pos="16.5 -1.2 1.5" xyaxes="0.5 -1 0 0.3 0.15 1"/>
+  </worldbody>
+
+  <!-- Agarre "magnético": mientras esté activo, el tejo va pegado a la mano -->
+  <equality>
+    <weld name="agarre" body1="mano_der" body2="tejo" active="true"/>
+  </equality>
+
+  <!-- Motores. 'gear' es el torque máximo (N·m) que puede hacer cada uno. -->
+  <actuator>
+    <motor name="m_abdomen_z" joint="abdomen_z" gear="120"/>
+    <motor name="m_abdomen_y" joint="abdomen_y" gear="120"/>
+    <motor name="m_hombro_y"  joint="hombro_y"  gear="200"/>
+    <motor name="m_hombro_x"  joint="hombro_x"  gear="100"/>
+    <motor name="m_hombro_z"  joint="hombro_z"  gear="60"/>
+    <motor name="m_codo"      joint="codo"      gear="100"/>
+    <motor name="m_muneca"    joint="muneca"    gear="30"/>
+  </actuator>
+</mujoco>
