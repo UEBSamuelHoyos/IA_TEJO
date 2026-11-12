@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+# cerebros y estados que se generan al entrenar con PPO (versión inicial)
+cerebro_*.zip
+estado_*.json
+normalizador_*.npz
+.venv/
+venv/
+progreso.json
+entorno_tejo.py
+prueba_entorno.py
+prueba_modelo.py
+tejo_humanoide.xml
